@@ -10,3 +10,7 @@ savmasync = { package = "savmasync-sys", path = "../savmasync" }
 
 [dev-dependencies]
 tokio = { version = "^1", features = ["rt", "sync", "time", "macros"] }
+
+[features]
+# WASM Compat
+wasm = ["salloc/link_std_for_wasm", "savmasync/stubs"]

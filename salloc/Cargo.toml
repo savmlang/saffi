@@ -5,3 +5,7 @@ edition = "2024"
 license = "Apache-2.0"
 
 [dependencies]
+libc = { version = "^0.2", optional = true }
+
+[features]
+link_std_for_wasm = ["dep:libc"]

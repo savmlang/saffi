@@ -1,9 +1,25 @@
+#[cfg(not(feature = "stubs"))]
 #[cfg_attr(windows, link(name = "savmasync", kind = "raw-dylib"))]
 #[cfg_attr(not(windows), link(name = "savmasync", kind = "dylib"))]
 unsafe extern "C" {
   pub unsafe fn register(id: u8, f: Fn);
   pub unsafe fn unregister(id: u8, f: Fn);
   pub safe fn init();
+}
+
+#[cfg(feature = "stubs")]
+pub unsafe extern "C" fn register(_id: u8, _f: Fn) {
+  unreachable!();
+}
+
+#[cfg(feature = "stubs")]
+pub unsafe extern "C" fn unregister(_id: u8, _f: Fn) {
+  unreachable!();
+}
+
+#[cfg(feature = "stubs")]
+pub extern "C" fn init() {
+  unreachable!();
 }
 
 pub type Fn = extern "C" fn() -> bool;
