@@ -10,6 +10,6 @@ crate-type = ["cdylib"]
 
 [dependencies]
 libc = "^0.2"
-parking_lot = "^0.12"
+parking_lot = "^0.13"
 rapidhash = "^4"
 rayon = "^1"
