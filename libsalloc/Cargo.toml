@@ -9,6 +9,4 @@ license = "Apache-2.0"
 crate-type = ["cdylib"]
 
 [dependencies]
-libmimalloc-sys = { version = "^0.1", features = [
-  "arena",
-], default-features = false }
+libmimalloc-sys = { version = "^3", features = ["override", "debug_in_debug"] }
