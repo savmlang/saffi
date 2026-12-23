@@ -3,9 +3,9 @@
 use core::ffi::c_void;
 
 #[cfg(feature = "link_std_for_wasm")]
-use libc::{aligned_alloc, realloc, free};
-#[cfg(feature = "link_std_for_wasm")]
 use core::ptr::{self, copy_nonoverlapping, write_bytes};
+#[cfg(feature = "link_std_for_wasm")]
+use libc::{aligned_alloc, free, realloc};
 
 #[cfg(feature = "link_std_for_wasm")]
 pub unsafe extern "C" fn aligned_malloc(size: usize, align: usize) -> *mut c_void {
@@ -23,7 +23,11 @@ pub unsafe extern "C" fn aligned_zalloc(size: usize, align: usize) -> *mut c_voi
 }
 
 #[cfg(feature = "link_std_for_wasm")]
-pub unsafe extern "C" fn aligned_realloc(ptr: *mut c_void, size: usize, align: usize) -> *mut c_void {
+pub unsafe extern "C" fn aligned_realloc(
+  ptr: *mut c_void,
+  size: usize,
+  align: usize,
+) -> *mut c_void {
   unsafe {
     let reallocd = realloc(ptr, size);
     if reallocd.is_null() {
@@ -45,7 +49,9 @@ pub unsafe extern "C" fn aligned_realloc(ptr: *mut c_void, size: usize, align: u
 
 #[cfg(feature = "link_std_for_wasm")]
 pub unsafe extern "C" fn aligned_free(ptr: *mut c_void) {
-  unsafe { free(ptr); }
+  unsafe {
+    free(ptr);
+  }
 }
 
 #[cfg(not(feature = "link_std_for_wasm"))]
@@ -62,7 +68,7 @@ unsafe extern "C" {
   ///
   /// # Safety
   ///
-  /// `ptr` must have been returned by one of `aligned_malloc`, `aligned_zalloc`, or `aligned_realloc` from 
+  /// `ptr` must have been returned by one of `aligned_malloc`, `aligned_zalloc`, or `aligned_realloc` from
   /// this dylib.
   ///
   /// # Behavior
